@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário Paula!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:#1a0030;
+  background-image:linear-gradient(160deg,#1a0030 0%,#3d0066 50%,#6a0dad 100%);
+  display:flex;flex-direction:column;align-items:center;
+  padding-bottom:60px;
+  font-family:Arial,sans-serif;color:white;overflow-x:hidden;
+}
+h1{
+  margin-top:32px;font-family:'Pacifico',cursive;
+  font-size:clamp(1.2rem,5vw,2rem);
+  text-align:center;padding:0 16px;line-height:1.4;
+}
+.neon{color:#ff4df0;text-shadow:0 0 8px #ff00ff,0 0 24px #ff00ffaa}
+
+/* ── BOLO ── */
+.cake-wrap{
+  margin-top:20px;
+  display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;
+}
+.cake-body{
+  width:260px;height:120px;
+  background:linear-gradient(135deg,#f7b6c2,#f090a8);
+  border-radius:0 0 20px 20px;
+  position:relative;
+  box-shadow:0 8px 28px rgba(0,0,0,0.5);
+}
+.cake-body::after{
+  content:'';position:absolute;inset:0;border-radius:0 0 20px 20px;
+  background:repeating-linear-gradient(90deg,transparent,transparent 30px,
+    rgba(255,255,255,0.12) 30px,rgba(255,255,255,0.12) 32px);
+}
+.cake-top{
+  position:absolute;top:-16px;left:-4px;width:calc(100% + 8px);height:22px;
+  background:linear-gradient(to bottom,#ffe0e8,#ffb8cc);
+  border-radius:50% 50% 0 0/80% 80% 0 0;z-index:2;
+}
+.icing{
+  position:absolute;top:-30px;left:-2px;width:calc(100% + 4px);height:36px;
+  background:white;z-index:3;
+  clip-path:polygon(0% 100%,0% 40%,3% 0%,7% 55%,11% 0%,15% 65%,19% 0%,
+    23% 60%,27% 0%,31% 62%,35% 0%,39% 58%,43% 0%,47% 66%,51% 0%,
+    55% 60%,59% 0%,63% 64%,67% 0%,71% 56%,75% 0%,79% 62%,83% 0%,
+    87% 58%,91% 0%,95% 55%,100% 0%,100% 40%,100% 100%);
+}
+
+/* ── VELAS HTML puras (sem canvas) ── */
+.candles-row{
+  display:flex;gap:44px;
+  align-items:flex-end;
+  margin-bottom:0;
+  position:relative;
+  z-index:10;
+}
+.candle{
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;
+}
+
+/* chama usando CSS puro */
+.flame{
+  width:22px;height:48px;
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;
+}
+.flame-outer{
+  position:absolute;
+  bottom:0;
+  width:20px;height:44px;
+  background:radial-gradient(ellipse at 50% 85%,
+    #ff4400 0%,#ff8800 40%,#ffcc00 75%,transparent 100%);
+  border-radius:50% 50% 30% 30%/55% 55% 45% 45%;
+  animation:flameAnim 0.25s ease-in-out infinite alternate;
+  transform-origin:bottom center;
+  filter:blur(1.5px);
+}
+.flame-inner{
+  position:absolute;
+  bottom:2px;
+  width:10px;height:26px;
+  background:radial-gradient(ellipse at 50% 90%,
+    white 0%,#fffde0 30%,#ffcc00 65%,transparent 100%);
+  border-radius:50% 50% 30% 30%/55% 55% 45% 45%;
+  animation:flameInnerAnim 0.2s ease-in-out infinite alternate;
+  transform-origin:bottom center;
+}
+.flame-glow{
+  position:absolute;
+  bottom:-4px;
+  width:30px;height:20px;
+  background:radial-gradient(ellipse,rgba(255,200,0,0.6) 0%,transparent 70%);
+  border-radius:50%;
+  animation:glowAnim 1.2s ease-in-out infinite alternate;
+}
+.smoke{
+  position:absolute;
+  bottom:44px;
+  width:6px;height:6px;
+  background:rgba(180,180,180,0.7);
+  border-radius:50%;
+  opacity:0;
+  display:none;
+}
+.smoke.on{ display:block; animation:smokeUp 1.4s ease-out forwards; }
+
+@keyframes flameAnim{
+  0%  {transform:scaleX(1)   scaleY(1)    rotate(-2deg);}
+  30% {transform:scaleX(0.85) scaleY(1.07) rotate(2deg);}
+  60% {transform:scaleX(1.1) scaleY(0.93) rotate(-3deg);}
+  100%{transform:scaleX(0.9) scaleY(1.05) rotate(1deg);}
+}
+@keyframes flameInnerAnim{
+  0%  {transform:scaleX(1)    scaleY(1);   opacity:1;}
+  50% {transform:scaleX(1.15) scaleY(0.9); opacity:0.85;}
+  100%{transform:scaleX(0.88) scaleY(1.1); opacity:1;}
+}
+@keyframes glowAnim{
+  from{opacity:0.5;transform:scale(1);}
+  to  {opacity:1;  transform:scale(1.3);}
+}
+@keyframes smokeUp{
+  0%  {opacity:0.8;transform:translateY(0)    translateX(0)   scale(0.5);}
+  50% {opacity:0.5;transform:translateY(-18px) translateX(3px)  scale(1.2);}
+  100%{opacity:0;  transform:translateY(-38px) translateX(-2px) scale(1.8);}
+}
+
+/* pavio */
+.wick{
+  width:2px;height:10px;
+  background:linear-gradient(to top,#2a1a0a,#666);
+  border-radius:2px;margin-bottom:-1px;z-index:3;
+}
+/* cera topo */
+.wax-top{
+  width:26px;height:10px;
+  background:radial-gradient(ellipse at 50% 30%,#ffaaaa,#cc3333);
+  border-radius:50%;margin-bottom:-3px;z-index:2;
+}
+/* corpo da vela */
+.candle-body{
+  width:24px;height:58px;
+  background:linear-gradient(90deg,#ff8888,#dd1111 45%,#880000);
+  border-radius:5px 5px 6px 6px;
+  box-shadow:inset -3px 0 6px rgba(0,0,0,0.3),0 2px 8px rgba(0,0,0,0.4);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:8px;
+  font-weight:bold;font-size:15px;
+  color:rgba(255,255,255,0.95);
+  position:relative;
+}
+/* reflexo lateral na vela */
+.candle-body::after{
+  content:'';position:absolute;
+  left:4px;top:6px;width:4px;height:44px;
+  background:rgba(255,255,255,0.2);
+  border-radius:2px;
+}
+
+/* ── MENSAGEM ── */
+.msg{
+  display:none;margin:24px 20px 0;
+  background:rgba(255,255,255,0.13);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.25);padding:18px 22px;border-radius:16px;
+  text-align:center;font-size:1rem;line-height:1.8;max-width:310px;
+}
+.hint{margin-top:10px;font-size:0.74rem;opacity:0.5}
+
+/* ── ANIMAÇÕES GERAIS ── */
+@keyframes dance{
+  0%,100%{transform:rotate(0) translateY(0);}
+  30%{transform:rotate(7deg) translateY(-5px);}
+  70%{transform:rotate(-7deg) translateY(-5px);}
+}
+@keyframes burst{0%{transform:scale(1);opacity:1}100%{transform:scale(20);opacity:0}}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
+.firework{position:fixed;border-radius:50%;pointer-events:none;animation:burst 1s ease-out forwards;}
+.confetti{position:fixed;top:-12px;pointer-events:none;animation:fall linear forwards;}
+</style>
+</head>
+<body>
+
+<h1>🎉 Feliz Aniversário <span class="neon">Paula</span> 🎉</h1>
+
+<!-- BOLO + VELAS -->
+<div class="cake-wrap" id="cakeBtn">
+
+  <!-- velas ACIMA do bolo -->
+  <div class="candles-row">
+    <!-- vela 1 -->
+    <div class="candle">
+      <div class="flame" id="fl1">
+        <div class="flame-glow"></div>
+        <div class="flame-outer"></div>
+        <div class="flame-inner"></div>
+        <div class="smoke" id="sm1"></div>
+      </div>
+      <div class="wick"></div>
+      <div class="wax-top"></div>
+      <div class="candle-body">1</div>
+    </div>
+    <!-- vela 7 -->
+    <div class="candle">
+      <div class="flame" id="fl2">
+        <div class="flame-glow"></div>
+        <div class="flame-outer"></div>
+        <div class="flame-inner"></div>
+        <div class="smoke" id="sm2"></div>
+      </div>
+      <div class="wick"></div>
+      <div class="wax-top"></div>
+      <div class="candle-body">7</div>
+    </div>
+  </div>
+
+  <!-- corpo do bolo -->
+  <div class="cake-body">
+    <div class="cake-top"></div>
+    <div class="icing"></div>
+  </div>
+
+</div>
+
+<p class="hint" id="hint">🎂 toque no bolo!</p>
+
+<div class="msg" id="msg">
+  ✨ Que seu dia seja brilhante e lindo como você ✨<br><br>
+  🎂 Feliz aniversário Paula! 🎉
+</div>
+
+<!-- MENINA CACHEADA EM SVG -->
+<svg id="boneca" xmlns="http://www.w3.org/2000/svg"
+     width="160" height="240" viewBox="0 0 160 240"
+     style="margin-top:16px;display:block;">
+  <defs>
+    <radialGradient id="gSkin" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e0a070"/>
+      <stop offset="100%" stop-color="#c07840"/>
+    </radialGradient>
+    <radialGradient id="gHair" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1e0e06"/>
+      <stop offset="100%" stop-color="#0a0404"/>
+    </radialGradient>
+  </defs>
+
+  <!-- SAPATOS -->
+  <ellipse cx="57" cy="227" rx="16" ry="7" fill="#1a1a1a"/>
+  <ellipse cx="103" cy="227" rx="16" ry="7" fill="#1a1a1a"/>
+
+  <!-- MEIAS -->
+  <rect x="46" y="205" width="22" height="24" rx="6" fill="#222"/>
+  <rect x="92" y="205" width="22" height="24" rx="6" fill="#222"/>
+
+  <!-- PERNAS -->
+  <rect x="48" y="185" width="20" height="24" rx="7" fill="url(#gSkin)"/>
+  <rect x="92" y="185" width="20" height="24" rx="7" fill="url(#gSkin)"/>
+
+  <!-- SAIA rodada -->
+  <ellipse cx="80" cy="188" rx="54" ry="22" fill="#f8d0d8"/>
+  <path d="M26,182 Q80,200 134,182 Q120,196 80,198 Q40,196 26,182Z" fill="#f4b8c4"/>
+  <!-- babado -->
+  <ellipse cx="80" cy="196" rx="54" ry="12" fill="#f8d8e0"/>
+
+  <!-- FAIXA CINTURA -->
+  <rect x="46" y="158" width="68" height="11" rx="5" fill="#222"/>
+
+  <!-- CORPO blusa -->
+  <rect x="48" y="122" width="64" height="40" rx="10" fill="#e8f4ff"/>
+  <!-- bolinhas -->
+  <circle cx="62" cy="134" r="5" fill="#e04444"/>
+  <circle cx="80" cy="130" r="5" fill="#e04444"/>
+  <circle cx="98" cy="134" r="5" fill="#e04444"/>
+  <circle cx="70" cy="148" r="5" fill="#e04444"/>
+  <circle cx="90" cy="148" r="5" fill="#e04444"/>
+  <!-- alças -->
+  <rect x="52" y="120" width="14" height="7" rx="3" fill="#fcd0d8"/>
+  <rect x="94" y="120" width="14" height="7" rx="3" fill="#fcd0d8"/>
+
+  <!-- BRAÇO ESQUERDO -->
+  <path d="M48,128 Q28,140 26,158" stroke="url(#gSkin)" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <ellipse cx="26" cy="161" rx="10" ry="8" fill="#d49060"/>
+  <!-- BRAÇO DIREITO -->
+  <path d="M112,128 Q132,140 134,158" stroke="url(#gSkin)" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <ellipse cx="134" cy="161" rx="10" ry="8" fill="#d49060"/>
+
+  <!-- PESCOÇO -->
+  <rect x="68" y="108" width="24" height="18" rx="8" fill="url(#gSkin)"/>
+
+  <!-- CABELO ATRÁS (volume grande) -->
+  <ellipse cx="80" cy="72" rx="54" ry="50" fill="url(#gHair)"/>
+  <!-- cachos laterais -->
+  <ellipse cx="30" cy="82" rx="16" ry="22" fill="url(#gHair)"/>
+  <ellipse cx="24" cy="102" rx="13" ry="18" fill="url(#gHair)"/>
+  <ellipse cx="32" cy="118" rx="11" ry="15" fill="url(#gHair)"/>
+  <ellipse cx="130" cy="82" rx="16" ry="22" fill="url(#gHair)"/>
+  <ellipse cx="136" cy="102" rx="13" ry="18" fill="url(#gHair)"/>
+  <ellipse cx="128" cy="118" rx="11" ry="15" fill="url(#gHair)"/>
+
+  <!-- CABEÇA -->
+  <ellipse cx="80" cy="84" rx="42" ry="44" fill="url(#gSkin)"/>
+
+  <!-- CABELO FRENTE -->
+  <ellipse cx="80" cy="56" rx="42" ry="26" fill="url(#gHair)"/>
+  <!-- cachinhos frente -->
+  <ellipse cx="46" cy="72" rx="10" ry="13" fill="url(#gHair)"/>
+  <ellipse cx="40" cy="84" rx="9" ry="11" fill="url(#gHair)"/>
+  <ellipse cx="114" cy="72" rx="10" ry="13" fill="url(#gHair)"/>
+  <ellipse cx="120" cy="84" rx="9" ry="11" fill="url(#gHair)"/>
+  <!-- fio na testa -->
+  <path d="M70,66 Q76,59 74,70" stroke="#0a0404" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M90,66 Q84,58 86,70" stroke="#0a0404" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- TIARA ROSA -->
+  <path d="M46,66 Q80,54 114,66" stroke="#e8699a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- laço -->
+  <path d="M98,60 Q108,52 116,58 Q108,63 98,60Z" fill="#f090b8"/>
+  <path d="M98,60 Q106,68 116,64 Q108,63 98,60Z" fill="#d06888"/>
+  <circle cx="107" cy="60" r="5" fill="#ff99cc"/>
+
+  <!-- SOBRANCELHAS -->
+  <path d="M58,88 Q66,82 74,86" stroke="#1a0a04" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M86,86 Q94,82 102,88" stroke="#1a0a04" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+  <!-- OLHOS GRANDES -->
+  <!-- branco -->
+  <ellipse cx="67" cy="98" rx="14" ry="15" fill="white"/>
+  <ellipse cx="93" cy="98" rx="14" ry="15" fill="white"/>
+  <!-- íris marrom -->
+  <ellipse cx="67" cy="100" rx="10" ry="11" fill="#3a1e08"/>
+  <ellipse cx="93" cy="100" rx="10" ry="11" fill="#3a1e08"/>
+  <!-- pupila -->
+  <ellipse cx="67" cy="101" rx="6" ry="7" fill="#0a0404"/>
+  <ellipse cx="93" cy="101" rx="6" ry="7" fill="#0a0404"/>
+  <!-- reflexo grande -->
+  <ellipse cx="61" cy="94" rx="5" ry="6" fill="white"/>
+  <ellipse cx="87" cy="94" rx="5" ry="6" fill="white"/>
+  <!-- reflexo pequeno -->
+  <circle cx="71" cy="104" r="2.5" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="97" cy="104" r="2.5" fill="rgba(255,255,255,0.6)"/>
+  <!-- contorno olho -->
+  <ellipse cx="67" cy="98" rx="14" ry="15" fill="none" stroke="#1a0a04" stroke-width="2"/>
+  <ellipse cx="93" cy="98" rx="14" ry="15" fill="none" stroke="#1a0a04" stroke-width="2"/>
+  <!-- cílios -->
+  <path d="M54,91 Q58,85 63,90" stroke="#1a0a04" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M70,89 Q74,83 79,88" stroke="#1a0a04" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M81,88 Q85,83 90,89" stroke="#1a0a04" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M97,89 Q102,85 106,91" stroke="#1a0a04" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- BOCHECHAS -->
+  <ellipse cx="50" cy="110" rx="13" ry="8" fill="#e87878" opacity="0.5"/>
+  <ellipse cx="110" cy="110" rx="13" ry="8" fill="#e87878" opacity="0.5"/>
+
+  <!-- NARIZ -->
+  <path d="M76,110 Q80,114 84,110" stroke="#b07050" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- BOCA / SORRISO -->
+  <path d="M68,120 Q80,130 92,120" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- dentes -->
+  <path d="M72,121 Q80,127 88,121 Q80,125 72,121Z" fill="white" opacity="0.85"/>
+
+</svg>
+
+<script>
+/* ── FESTA ── */
+var jaFestejou = false;
+
+function apagarVelas() {
+  document.getElementById('fl1').style.visibility = 'hidden';
+  document.getElementById('fl2').style.visibility = 'hidden';
+  var s1 = document.getElementById('sm1');
+  var s2 = document.getElementById('sm2');
+  s1.style.visibility = 'visible';
+  s2.style.visibility = 'visible';
+  s1.classList.add('on');
+  s2.classList.add('on');
+}
+
+function tocarMusica() {
+  try {
+    var ac = new (window.AudioContext || window.webkitAudioContext)();
+    var BPM = 148, beat = 60 / BPM;
+    var notas = [
+      [261.6,.75],[261.6,.25],[293.7,1],[261.6,1],[349.2,1],[329.6,2],
+      [261.6,.75],[261.6,.25],[293.7,1],[261.6,1],[392,1],[349.2,2],
+      [261.6,.75],[261.6,.25],[523.2,1],[440,1],[349.2,1],[329.6,1],[293.7,1],
+      [466.2,.75],[466.2,.25],[440,1],[349.2,1],[392,1],[349.2,2]
+    ];
+    var t = ac.currentTime + 0.08;
+    notas.forEach(function(n) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.connect(g); g.connect(ac.destination);
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(n[0], t);
+      var d = n[1] * beat;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.28, t + 0.025);
+      g.gain.setValueAtTime(0.28, t + d * 0.72);
+      g.gain.linearRampToValueAtTime(0, t + d * 0.95);
+      o.start(t); o.stop(t + d); t += d;
+    });
+  } catch(e) {}
+}
+
+function lancarFogos() {
+  var cores = ['#ff4df0','#ffcc00','#ff6600','#00eaff','#ff3366','#66ff99'];
+  for (var i = 0; i < 22; i++) {
+    (function(i) {
+      var f = document.createElement('div');
+      f.className = 'firework';
+      var s = 4 + Math.random() * 5;
+      f.style.cssText = 'left:'+(Math.random()*93)+'vw;top:'+(Math.random()*58)+'vh;'+
+        'width:'+s+'px;height:'+s+'px;background:'+cores[i%cores.length]+';'+
+        'animation-delay:'+(Math.random()*.9)+'s;';
+      document.body.appendChild(f);
+      setTimeout(function(){ f.remove(); }, 2200);
+    })(i);
+  }
+}
+
+function lancarConfetes() {
+  var cores = ['#ff4df0','#ffcc00','#ff6600','#00eaff','#ff3366','#66ff99','#fff','#ff99cc'];
+  for (var j = 0; j < 75; j++) {
+    (function() {
+      setTimeout(function() {
+        var c = document.createElement('div');
+        c.className = 'confetti';
+        var dur = 2.2 + Math.random() * 2.6, w = 6 + Math.random() * 7;
+        c.style.cssText = 'left:'+(Math.random()*100)+'vw;width:'+w+'px;height:'+w+'px;'+
+          'border-radius:'+(Math.random()>.5?'50%':'2px')+';'+
+          'background:'+cores[Math.floor(Math.random()*cores.length)]+';'+
+          'animation-duration:'+dur+'s;';
+        document.body.appendChild(c);
+        setTimeout(function(){ c.remove(); }, dur*1000+300);
+      }, Math.random()*1400);
+    })();
+  }
+}
+
+function festa() {
+  if (jaFestejou) return;
+  jaFestejou = true;
+  tocarMusica();
+  apagarVelas();
+  lancarFogos();
+  lancarConfetes();
+  document.getElementById('boneca').style.animation = 'dance 0.5s infinite';
+  document.getElementById('msg').style.display = 'block';
+  document.getElementById('hint').style.display = 'none';
+}
+
+var btn = document.getElementById('cakeBtn');
+btn.addEventListener('click', festa);
+btn.addEventListener('touchend', function(e){ e.preventDefault(); festa(); });
+</script>
+</body>
+</html>
